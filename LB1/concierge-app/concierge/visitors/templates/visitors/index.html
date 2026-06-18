@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block title %}Відвідувачі{% endblock %}
+{% block content %}
+<h1>Відвідувачі</h1>
+
+<div class="card">
+  <h2>Зареєструвати вхід</h2>
+  <form method="post" class="form-row">
+    {% csrf_token %}
+    {{ form.name }}
+    <button class="btn btn-primary" type="submit">Зареєструвати</button>
+  </form>
+</div>
+
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;">
+  <div class="card">
+    <h2><span class="badge badge-green">У приміщенні — {{ inside.count }}</span></h2>
+    {% if inside %}
+    <table>
+      <tr><th>Ім'я</th><th>Час входу</th><th></th></tr>
+      {% for v in inside %}
+      <tr>
+        <td>{{ v.name }}</td>
+        <td style="color:#999;font-size:12px;">{{ v.entered_at|date:"d.m.Y H:i" }}</td>
+        <td><a href="{% url 'exit_visitor' v.pk %}"><button class="btn btn-danger" type="button">Вийшов</button></a></td>
+      </tr>
+      {% endfor %}
+    </table>
+    {% else %}<p class="empty">Ніхто не всередині</p>{% endif %}
+  </div>
+
+  <div class="card">
+    <h2><span class="badge badge-grey">Вийшли — {{ exited.count }}</span></h2>
+    {% if exited %}
+    <table>
+      <tr><th>Ім'я</th><th>Вхід</th><th>Вихід</th></tr>
+      {% for v in exited %}
+      <tr>
+        <td>{{ v.name }}</td>
+        <td style="color:#999;font-size:12px;">{{ v.entered_at|date:"H:i" }}</td>
+        <td style="color:#999;font-size:12px;">{{ v.exited_at|date:"H:i" }}</td>
+      </tr>
+      {% endfor %}
+    </table>
+    {% else %}<p class="empty">Ще ніхто не виходив</p>{% endif %}
+  </div>
+</div>
+{% endblock %}
