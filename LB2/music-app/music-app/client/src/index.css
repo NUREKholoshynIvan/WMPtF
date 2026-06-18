@@ -1,0 +1,9 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: Arial, sans-serif; background: #0f0f23; color: #fff; padding-bottom: 80px; }
+.btn { padding: 7px 14px; border-radius: 8px; border: 1px solid #0f3460; background: #1a2a50; color: #ccc; font-size: 13px; cursor: pointer; text-decoration: none; }
+.btn:hover { background: #223060; }
+.btn-sm { padding: 4px 10px; font-size: 12px; border-radius: 6px; }
+.btn-primary { background: #e94560; border-color: #e94560; color: #fff; }
+.btn-primary:hover { background: #c73450; }
+.btn-danger { background: #c62828; border-color: #c62828; color: #fff; }
+.btn-danger:hover { background: #a31f1f; }

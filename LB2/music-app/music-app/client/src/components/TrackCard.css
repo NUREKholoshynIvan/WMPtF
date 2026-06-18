@@ -1,0 +1,24 @@
+.track-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #16213e;
+  border: 1px solid #0f3460;
+  border-radius: 8px;
+  padding: 10px 14px;
+  transition: background 0.15s;
+}
+.track-card:hover { background: #1a2a50; }
+.track-card--active { border-color: #e94560; }
+.track-card__play {
+  background: #e94560; border: none; color: #fff;
+  width: 34px; height: 34px; border-radius: 50%;
+  font-size: 14px; cursor: pointer; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+}
+.track-card__info { flex: 1; min-width: 0; }
+.track-card__title { display: block; color: #fff; font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.track-card__meta { display: block; color: #888; font-size: 12px; }
+.track-card__genre { font-size: 11px; padding: 2px 8px; border-radius: 20px; background: #0f3460; color: #7eb8f7; white-space: nowrap; }
+.track-card__plays { color: #666; font-size: 12px; min-width: 40px; text-align: right; }
+.track-card__actions { display: flex; gap: 6px; align-items: center; }

@@ -1,0 +1,20 @@
+.player-bar {
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  background: #16213e;
+  border-top: 1px solid #0f3460;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 24px;
+  z-index: 200;
+}
+.player-bar__info { min-width: 160px; }
+.player-bar__title { display: block; color: #fff; font-size: 14px; font-weight: 600; }
+.player-bar__artist { display: block; color: #aaa; font-size: 12px; }
+.player-bar__controls { display: flex; align-items: center; gap: 8px; flex: 1; }
+.player-bar__btn { background: none; border: none; font-size: 22px; cursor: pointer; }
+.player-bar__seek { flex: 1; accent-color: #e94560; }
+.player-bar__time { color: #aaa; font-size: 12px; min-width: 36px; }
+.player-bar__vol { display: flex; align-items: center; gap: 6px; color: #aaa; font-size: 14px; }
+.player-bar__vol input { accent-color: #e94560; width: 80px; }

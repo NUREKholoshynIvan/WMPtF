@@ -1,0 +1,8 @@
+.form-page { max-width: 480px; margin: 40px auto; padding: 0 20px; }
+.form-page h1 { color: #fff; font-size: 22px; margin-bottom: 20px; }
+.form-card { background: #16213e; border: 1px solid #0f3460; border-radius: 12px; padding: 24px; }
+.form-label { display: block; color: #aaa; font-size: 12px; font-weight: 600; margin-bottom: 4px; margin-top: 12px; text-transform: uppercase; }
+.form-label:first-child { margin-top: 0; }
+.form-input { width: 100%; padding: 9px 12px; background: #1a2a50; border: 1px solid #0f3460; border-radius: 8px; color: #fff; font-size: 14px; outline: none; }
+.form-input:focus { border-color: #e94560; }
+.form-submit { width: 100%; margin-top: 16px; padding: 10px; font-size: 15px; }
