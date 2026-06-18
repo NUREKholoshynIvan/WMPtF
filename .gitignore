@@ -1,0 +1,39 @@
+mobile-app/dist
+web-app/dist
+.claude/settings.local.json
+
+# .NET
+bin/
+obj/
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+
+# Rider / JetBrains
+.idea/
+
+# .NET local tools
+.dotnet/
+.nuget/
+.tmp/
+
+# Publish profiles
+**/Properties/PublishProfiles/
+*.pubxml
+*.pubxml.user
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Claude Code
+CLAUDE.md
+diagrams/
+
+# Environment variables (contain secrets)
+.env
+.env.local
+**/.env
+**/.env.local
