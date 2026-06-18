@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Зміна кольору тексту</title>
+
+</head>
+<body>
+
+  <button id="myButton" onclick="changeColor()">Натисни мене</button>
+  <p id="status"></p>
+
+  <script>
+    function changeColor() {
+      fetch("color.json")
+        .then(function(response) {
+          return response.text();
+        })
+        .then(function(text) {
+          const data = JSON.parse(text);
+          const button = document.getElementById("myButton");
+          button.style.color = data.color;
+          document.getElementById("status").textContent = "Колір змінено на: " + data.color;
+        })
+        .catch(function(error) {
+          document.getElementById("status").textContent = "Помилка завантаження файлу.";
+          console.error(error);
+        });
+    }
+  </script>
+
+</body>
+</html>

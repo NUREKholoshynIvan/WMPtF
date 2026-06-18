@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>JSON Парсер</title>
+  <style>
+    body {
+      font-family: monospace;
+      padding: 20px;
+    }
+
+    textarea {
+      width: 100%;
+      height: 150px;
+      font-family: monospace;
+      font-size: 14px;
+    }
+
+    button {
+      margin-top: 10px;
+      padding: 6px 16px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    #output {
+      margin-top: 20px;
+    }
+
+    .tree {
+      list-style: none;
+      padding-left: 20px;
+      border-left: 1px solid #ccc;
+      margin: 4px 0;
+    }
+
+    .key { color: #0055cc; }
+    .string { color: #008000; }
+    .number { color: #cc5500; }
+    .boolean { color: #990099; }
+    .null { color: #999; }
+    .type-label {
+      font-size: 11px;
+      color: #aaa;
+      margin-left: 6px;
+    }
+
+    #error {
+      color: red;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>JSON Парсер</h2>
+  <textarea id="input" placeholder='Введіть JSON, наприклад: {"name":"Іван","age":25,"hobbies":["читання","спорт"]}'></textarea>
+  <br>
+  <button onclick="parseJSON()">Розібрати</button>
+  <div id="error"></div>
+  <div id="output"></div>
+
+  <script>
+    function parseJSON() {
+      const input = document.getElementById("input").value.trim();
+      const errorEl = document.getElementById("error");
+      const outputEl = document.getElementById("output");
+      errorEl.textContent = "";
+      outputEl.innerHTML = "";
+
+      let parsed;
+      try {
+        parsed = JSON.parse(input);
+      } catch (e) {
+        errorEl.textContent = "Помилка: " + e.message;
+        return;
+      }
+
+      outputEl.appendChild(buildTree(parsed, null));
+    }
+
+    function getType(value) {
+      if (value === null) return "null";
+      if (Array.isArray(value)) return "array";
+      return typeof value;
+    }
+
+    function buildTree(value, key) {
+      const li = document.createElement("li");
+      const type = getType(value);
+
+      const keySpan = document.createElement("span");
+      keySpan.className = "key";
+      if (key !== null) {
+        keySpan.textContent = key + ": ";
+        li.appendChild(keySpan);
+      }
+
+      if (type === "object") {
+        li.appendChild(document.createTextNode("{object}"));
+        addTypeLabel(li, "object");
+        const ul = document.createElement("ul");
+        ul.className = "tree";
+        for (const k in value) {
+          ul.appendChild(buildTree(value[k], k));
+        }
+        li.appendChild(ul);
+
+      } else if (type === "array") {
+        li.appendChild(document.createTextNode("[array, " + value.length + " елем.]"));
+        addTypeLabel(li, "array");
+        const ul = document.createElement("ul");
+        ul.className = "tree";
+        value.forEach(function(item, index) {
+          ul.appendChild(buildTree(item, index));
+        });
+        li.appendChild(ul);
+
+      } else {
+        const valSpan = document.createElement("span");
+        valSpan.className = type;
+        valSpan.textContent = value === null ? "null" : String(value);
+        li.appendChild(valSpan);
+        addTypeLabel(li, type);
+      }
+
+      return li;
+    }
+
+    function addTypeLabel(el, type) {
+      const span = document.createElement("span");
+      span.className = "type-label";
+      span.textContent = "(" + type + ")";
+      el.appendChild(span);
+    }
+  </script>
+
+</body>
+</html>

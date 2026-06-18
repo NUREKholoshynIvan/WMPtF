@@ -1,0 +1,82 @@
+.book-card {
+  background: #fff;
+  border: 1px solid #e0e0e0;
+  border-radius: 10px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.book-card__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.book-card__title {
+  font-size: 15px;
+  font-weight: 600;
+  color: #111;
+}
+
+.book-card__author {
+  font-size: 13px;
+  color: #666;
+  margin-top: 2px;
+}
+
+.book-card__right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.book-card__genre {
+  font-size: 11px;
+  padding: 3px 10px;
+  border-radius: 20px;
+  background: #f0f0f0;
+  color: #555;
+}
+
+.book-card__delete {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #aaa;
+  font-size: 14px;
+  padding: 2px 4px;
+}
+
+.book-card__delete:hover {
+  color: #e53935;
+}
+
+.book-card__marks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.mark-btn {
+  font-size: 12px;
+  padding: 4px 10px;
+  border-radius: 20px;
+  border: 1px solid #e0e0e0;
+  background: #fafafa;
+  color: #555;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.mark-btn:hover {
+  background: #f0f0f0;
+}
+
+.mark-btn--favourite.mark-btn--active { background: #fff8e1; border-color: #ffc107; color: #7a5c00; }
+.mark-btn--read.mark-btn--active      { background: #e8f5e9; border-color: #66bb6a; color: #1b5e20; }
+.mark-btn--reading.mark-btn--active   { background: #e3f2fd; border-color: #42a5f5; color: #0d47a1; }
+.mark-btn--wishlist.mark-btn--active  { background: #ede7f6; border-color: #ab47bc; color: #4a148c; }
